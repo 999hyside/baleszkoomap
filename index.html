@@ -7,57 +7,65 @@
 
         body {
             margin: 0;
-            padding: 20px;
+            padding: 0;
+            width: 1920px;
+            height: 1080px;
             overflow: hidden;
             background: transparent;
             font-family: 'Montserrat', sans-serif;
+            /* Élsimítás és hardveres gyorsítás kényszerítése */
+            -webkit-font-smoothing: antialiased;
+            transform: translateZ(0);
         }
 
-        .widget-container {
+        /* A widgetet fixen elhelyezzük a képernyőn belül */
+        .widget-wrapper {
+            position: absolute;
+            bottom: 50px; /* 50 pixelre az aljától */
+            left: 50px;   /* 50 pixelre a bal szélétől */
+            
             display: inline-flex;
             align-items: center;
             background: rgba(10, 10, 10, 0.95); 
-            border: 2px solid #FFD700; 
-            border-radius: 12px; /* Lekerekített sarkok a teljes keretnek */
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+            border: 3px solid #FFD700; 
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
             animation: floating 3s ease-in-out infinite;
-            overflow: hidden; /* Ez vágja le a kép sarkait is a kerethez igazodva */
+            overflow: hidden;
         }
 
         .profile-img {
-            width: 50px; 
-            height: 50px;
+            width: 80px;  /* Megnövelt méret a Full HD miatt */
+            height: 80px;
             object-fit: cover;
             display: block;
-            /* Nincs külön border-radius vagy keret a képen */
+            /* Extra élesítés skálázáshoz */
+            image-rendering: -webkit-optimize-contrast;
         }
 
         .text-content {
-            padding: 0 18px;
-            display: flex;
-            align-items: center;
+            padding: 0 25px;
         }
 
         .command {
             color: #FFD700;
-            font-size: 26px;
+            font-size: 42px; /* Nagyobb betű a Full HD-hoz */
             font-weight: 900;
             text-transform: uppercase;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-            letter-spacing: 1px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
         }
 
         @keyframes floating {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
+            50% { transform: translateY(-10px); }
         }
     </style>
 </head>
 <body>
 
-    <div class="widget-container">
+    <div class="widget-wrapper">
         <img src="profil.png" class="profile-img" alt="IMG" onerror="this.style.display='none'">
-        
         <div class="text-content">
             <div class="command">!1V1</div>
         </div>
